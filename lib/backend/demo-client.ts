@@ -1,0 +1,52 @@
+import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
+
+const USER_KEY = "samen.demoUser";
+
+export function demoUserId(): string | null {
+  if (typeof window === "undefined") return null;
+  return window.localStorage.getItem(USER_KEY);
+}
+
+export function setDemoUser(userId: string): void {
+  window.localStorage.setItem(USER_KEY, userId);
+}
+
+export function clearDemoUser(): void {
+  window.localStorage.removeItem(USER_KEY);
+}
+
+async function post(body: Record<string, unknown>): Promise<AppSnapshot> {
+  const response = await fetch("/api/demo", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  const json = (await response.json().catch(() => ({}))) as AppSnapshot & { error?: string };
+  if (!response.ok) throw new Error(json.error ?? "Er ging iets mis");
+  return json;
+}
+
+function withUser(action: string, months: MonthKey[], extra: Record<string, unknown> = {}): Promise<AppSnapshot> {
+  const userId = demoUserId();
+  if (!userId) throw new Error("Kies eerst wie je bent");
+  return post({ action, userId, months, ...extra });
+}
+
+export const demoApi = {
+  load: (months: MonthKey[]) => withUser("state", months),
+  addExpense: (expense: NewExpense, months: MonthKey[]) => withUser("addExpense", months, { expense }),
+  updateExpense: (expenseId: string, patch: ExpensePatch, months: MonthKey[]) =>
+    withUser("updateExpense", months, { expenseId, patch }),
+  deleteExpense: (expenseId: string, months: MonthKey[]) => withUser("deleteExpense", months, { expenseId }),
+  setBudget: (
+    budget: { categoryId: string; year: number; month: number; amountCents: number; updateDefault: boolean },
+    months: MonthKey[],
+  ) => withUser("setBudget", months, { budget }),
+  bookFixed: (fixed: { year: number; month: number; categoryId?: string }, months: MonthKey[]) =>
+    withUser("bookFixed", months, { fixed }),
+  closeMonth: (year: number, month: number, months: MonthKey[]) => withUser("closeMonth", months, { year, month }),
+  createInvite: (months: MonthKey[]) => withUser("createInvite", months),
+  updateProfile: (displayName: string, months: MonthKey[]) => withUser("updateProfile", months, { displayName }),
+  updateHousehold: (name: string, months: MonthKey[]) => withUser("updateHousehold", months, { name }),
+  reset: (months: MonthKey[]) => withUser("reset", months),
+};

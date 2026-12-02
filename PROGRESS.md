@@ -1,0 +1,24 @@
+# Voortgang
+
+## Klaar
+
+- Database-schema, RLS per huishouden, uitnodigingscode en realtime-publicatie in `supabase/migrations/20261202120000_init.sql`.
+- Startbudgetten uit het huishoudplan (vast € 3.634,82, variabel € 2.240,00).
+- Uitgaven invoeren op het startscherm: bedrag, categorie, bewaar. Teruggave, datum, winkel.
+- Beide partners mogen elkaars uitgaven toevoegen, wijzigen en verwijderen, ook in een eerdere maand.
+- Maandoverzicht, budgetten per maand, vaste lasten in één keer boeken.
+- Realtime via Supabase, plus een verversing elke 2 seconden zolang het scherm open is.
+- Spaarpot, reeks, badges en maandafsluiting. Regels staan in de README en in `lib/gamification.ts`.
+- Demomodus met voorbeeldboekingen, waaronder Nettorama € 22,40.
+- PWA-manifest, Apple-touch-icon en service worker voor Zet op beginscherm.
+- Tests voor geld, spaarpot, reeks, badges en de demo-opslag.
+
+## Nog door jullie
+
+- Gratis Supabase-project aanmaken en de SQL één keer draaien.
+- De twee omgevingsvariabelen invullen.
+- Op Vercel zetten (gratis).
+- Accounts maken en de partner met de code uitnodigen.
+- Op beide iPhones via Safari op het beginscherm zetten.
+
+Geen bankkoppeling. Uitgaven gaan alleen met de hand.
