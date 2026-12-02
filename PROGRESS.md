@@ -8,7 +8,7 @@ De app heet MoneyMoment.
 - Startbudgetten uit het huishoudplan (vast € 3.634,82, variabel € 2.240,00).
 - Uitgaven invoeren op het startscherm: bedrag, categorie, bewaar. Teruggave, datum, winkel.
 - Beide partners mogen elkaars uitgaven toevoegen, wijzigen en verwijderen, ook in een eerdere maand.
-- Maandoverzicht, budgetten per maand, vaste lasten in één keer boeken.
+- Maandoverzicht en budgetten. Vaste lasten tellen vanzelf mee; alleen variabele uitgaven worden geboekt.
 - Realtime via Supabase, plus een verversing elke 2 seconden zolang het scherm open is.
 - Spaarpot, reeks, badges en maandafsluiting. Regels staan in de README en in `lib/gamification.ts`.
 - Demomodus met voorbeeldboekingen, waaronder Nettorama € 22,40.

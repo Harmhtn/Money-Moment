@@ -94,20 +94,24 @@ test("overspend does not shrink the pot, refunds lower spending and are capped",
   assert.equal(summary.totalSpentCents, 67000);
 });
 
-test("unbooked fixed costs stay out of the pot", () => {
+test("fixed costs count as their monthly amount and never feed the pot", () => {
   const picked = categories.filter((item) => item.slug === "hypotheek" || item.slug === "boodschappen");
   const summary = summarizeMonth({
     categories: picked,
     budgetRows: [],
     year: 2026,
     month: 12,
-    expenses: [expense({ categoryId: "boodschappen", amountCents: 10000, spentOn: "2026-12-02" })],
+    expenses: [
+      expense({ categoryId: "boodschappen", amountCents: 10000, spentOn: "2026-12-02" }),
+      expense({ categoryId: "hypotheek", amountCents: 5000, spentOn: "2026-12-03", fixed: true }),
+    ],
   });
   const hypotheek = summary.results.find((item) => item.slug === "hypotheek");
-  assert.equal(hypotheek?.included, false);
+  assert.equal(hypotheek?.spentCents, 135609);
   assert.equal(hypotheek?.potCents, 0);
-  assert.equal(summary.unbookedFixed, 1);
+  assert.equal(summary.unbookedFixed, 0);
   assert.equal(summary.potAddedCents, 50000);
+  assert.equal(summary.totalSpentCents, 10000 + 135609);
   assert.equal(summary.totalBudgetCents, 135609 + 60000);
   assert.equal(summary.succeeded, true);
 });

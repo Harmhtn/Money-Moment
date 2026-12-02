@@ -116,26 +116,6 @@ function expenseFrom(seed: SeedExpense, year: number, month: number, index: numb
   };
 }
 
-function bookFixed(year: number, month: number, cats: Category[]): Expense[] {
-  return cats
-    .filter((category) => category.kind === "vast")
-    .map((category, offset) => {
-      const stamp = new Date(Date.UTC(year, month - 1, 1, 6, offset)).toISOString();
-      return {
-        id: `exp-fixed-${year}-${month}-${category.slug}`,
-        categoryId: category.id,
-        amountCents: category.defaultBudgetCents,
-        merchant: category.name,
-        note: "Vaste last",
-        spentOn: isoDate(year, month, 1),
-        createdBy: offset % 2 === 0 ? DEMO_HARM_ID : DEMO_PARTNER_ID,
-        fixed: true,
-        createdAt: stamp,
-        updatedAt: stamp,
-      };
-    });
-}
-
 function closeMonth(
   state: Pick<DemoState, "categories" | "budgetRows" | "expenses" | "closes" | "badges" | "profiles">,
   year: number,
@@ -180,9 +160,7 @@ export function buildDemoState(now = new Date()): DemoState {
   ];
   const expenses = [
     ...PREV2.map((item, index) => expenseFrom(item, older.year, older.month, index, bySlug)),
-    ...bookFixed(older.year, older.month, cats),
     ...PREV1.map((item, index) => expenseFrom(item, previous.year, previous.month, index, bySlug)),
-    ...bookFixed(previous.year, previous.month, cats),
     expenseFrom(
       { slug: "boodschappen", amountCents: 2240, merchant: "Nettorama", day: Number(todayISO(now).slice(8, 10)), by: DEMO_HARM_ID },
       current.year,

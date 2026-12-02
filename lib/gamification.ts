@@ -13,9 +13,9 @@ import type {
  * Rules, shared by the app and the tests:
  * - A month is gelukt when total spending <= total budget of every category.
  * - Refunds are negative amounts and lower the total.
- * - The spaarpot receives the underspend of each included category.
- *   Included = every variable category, plus a fixed category only once it is booked.
- *   An unbooked fixed cost does not pour its whole budget into the pot.
+ * - The spaarpot receives the underspend of each variable category.
+ *   Fixed costs are a known monthly amount: they count as spent for that amount
+ *   and are not booked as expenses, so they never add to or subtract from the pot.
  * - Overspend never subtracts from the pot.
  * - A net refund does not add more than the category budget to the pot.
  * - Budgets do not roll over. Each month is calculated on its own.
@@ -45,11 +45,12 @@ export function summarizeMonth(input: {
   const active = input.categories.filter((category) => !category.archived);
   const results: CategoryResult[] = active.map((category) => {
     const own = monthExpenses.filter((expense) => expense.categoryId === category.id);
-    const spentCents = spentOf(own);
     const budgetCents = resolveBudget(category, input.budgetRows, input.year, input.month);
-    const included = category.kind === "variabel" || own.length > 0;
+    const fixed = category.kind === "vast";
+    const spentCents = fixed ? budgetCents : spentOf(own);
+    const included = !fixed;
     let potCents = 0;
-    if (included && budgetCents > 0) {
+    if (!fixed && budgetCents > 0) {
       const under = budgetCents - spentCents;
       potCents = under > 0 ? Math.min(budgetCents, under) : 0;
     }
@@ -75,7 +76,7 @@ export function summarizeMonth(input: {
     : false;
   const ruimOnder = results.some(
     (result) =>
-      result.included &&
+      result.kind === "variabel" &&
       result.budgetCents >= 5000 &&
       result.spentCents > 0 &&
       result.spentCents <= Math.floor(result.budgetCents / 2),
@@ -91,7 +92,7 @@ export function summarizeMonth(input: {
       .filter((expense) => active.some((category) => category.id === expense.categoryId && category.kind === "variabel"))
       .map((expense) => expense.categoryId),
   );
-  const unbookedFixed = results.filter((result) => result.kind === "vast" && !result.included).length;
+  const unbookedFixed = 0;
   const emptyVariable = results.filter(
     (result) => result.kind === "variabel" && !monthExpenses.some((expense) => expense.categoryId === result.categoryId),
   ).length;

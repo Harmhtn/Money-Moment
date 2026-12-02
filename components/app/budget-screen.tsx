@@ -81,7 +81,7 @@ export function BudgetScreen() {
         </button>
       </div>
       <p className="text-sm leading-5 text-muted-foreground">
-        Elke maand begint opnieuw. Wat overblijft gaat bij de afsluiting naar de spaarpot, het budget schuift niet door.
+        Variabele budgetten zijn de bedragen die jullie zelf boeken. Vaste lasten zijn een maandbedrag: dat telt vanzelf mee en hoeft niet geboekt te worden. Wat overblijft bij de variabele categorieën gaat bij de afsluiting naar de spaarpot.
       </p>
       {groups.map((group) => (
         <section key={group.kind}>

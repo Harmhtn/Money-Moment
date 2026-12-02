@@ -19,7 +19,6 @@ export function CloseScreen() {
   const feast = params.get("feest") === "1";
   const app = useHousehold();
   const snapshot = app.snapshot;
-  const [allowUnbooked, setAllowUnbooked] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [justClosed, setJustClosed] = useState(false);
@@ -43,14 +42,13 @@ export function CloseScreen() {
       })
     : null;
   const stored = snapshot.closes.find((item) => item.year === year && item.month === month) ?? null;
-  const summary = stored ?? live;
+  const summary = live ?? stored;
   const now = currentMonth();
   const future = compareMonth({ year, month }, now) > 0;
   const showFeast = (feast || justClosed) && Boolean(summary?.succeeded);
   const variable = summary ? variableTotals(summary) : null;
   const fixed = summary ? fixedTotals(summary) : null;
   const streak = currentStreak(snapshot.closes);
-  const blocked = Boolean(live && live.unbookedFixed > 0 && !allowUnbooked);
 
   async function closeMonth() {
     setBusy(true);
@@ -60,18 +58,6 @@ export function CloseScreen() {
       setJustClosed(true);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Afsluiten mislukt");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function bookAll() {
-    setBusy(true);
-    setError(null);
-    try {
-      await app.bookFixed({ year, month });
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Boeken mislukt");
     } finally {
       setBusy(false);
     }
@@ -103,19 +89,6 @@ export function CloseScreen() {
             {stored ? <p className="text-sm text-muted-foreground">Reeks nu: {streak === 1 ? "1 maand" : `${streak} maanden`}.</p> : null}
           </Card>
 
-          {!stored && live && live.unbookedFixed > 0 ? (
-            <Card className="grid gap-3 p-4 text-sm">
-              <p>Er zijn nog {live.unbookedFixed} vaste lasten zonder boeking. Die tellen als € 0 en gaan niet naar de spaarpot.</p>
-              <Button className="h-11" disabled={busy} onClick={() => void bookAll()}>
-                Boek alle vaste lasten
-              </Button>
-              <label className="flex items-start gap-2">
-                <input type="checkbox" className="mt-1 size-4" checked={allowUnbooked} onChange={(event) => setAllowUnbooked(event.target.checked)} />
-                <span>Toch afsluiten zonder deze vaste lasten</span>
-              </label>
-            </Card>
-          ) : null}
-
           {!stored && live && live.emptyVariable > 0 ? (
             <Card className="p-4 text-sm text-muted-foreground">
               In {live.emptyVariable} variabele {live.emptyVariable === 1 ? "categorie staat" : "categorieën staat"} niets. Het hele budget daarvan gaat naar de spaarpot.
@@ -133,12 +106,11 @@ export function CloseScreen() {
                       <span className="min-w-0">
                         <span className="block truncate font-medium">{result.name}</span>
                         <span className="text-[12px] text-muted-foreground">
-                          {formatEuro(result.spentCents)} van {formatEuro(result.budgetCents)}
-                          {!result.included ? " · niet meegeteld in de pot" : ""}
+                          {result.kind === "vast" ? "vast maandbedrag" : `${formatEuro(result.spentCents)} van ${formatEuro(result.budgetCents)}`}
                         </span>
                       </span>
-                      <span className={`shrink-0 tabular-nums ${!result.included ? "text-muted-foreground" : delta < 0 ? "text-[#FF3B30]" : "text-[#34C759]"}`}>
-                        {!result.included ? "—" : delta < 0 ? formatEuro(delta) : `+${formatEuro(result.potCents)}`}
+                      <span className={`shrink-0 tabular-nums ${result.kind === "vast" ? "text-muted-foreground" : delta < 0 ? "text-[#FF3B30]" : "text-[#34C759]"}`}>
+                        {result.kind === "vast" ? "telt mee" : delta < 0 ? formatEuro(delta) : `+${formatEuro(result.potCents)}`}
                       </span>
                     </li>
                   );
@@ -166,7 +138,7 @@ export function CloseScreen() {
 
           {error ? <p className="text-sm text-[#FF3B30]">{error}</p> : null}
           {!stored && !future ? (
-            <Button className="h-12 text-base" disabled={busy || blocked || !live} onClick={() => void closeMonth()}>
+            <Button className="h-12 text-base" disabled={busy || !live} onClick={() => void closeMonth()}>
               Sluit {monthName(year, month).toLowerCase()} af
             </Button>
           ) : null}

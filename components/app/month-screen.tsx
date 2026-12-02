@@ -21,8 +21,6 @@ export function MonthScreen() {
   const [cursor, setCursor] = useState(initial);
   const [filter, setFilter] = useState<Filter>("variabel");
   const [editing, setEditing] = useState<Expense | null>(null);
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     app.ensureMonth(cursor.year, cursor.month);
@@ -48,22 +46,9 @@ export function MonthScreen() {
   const names = new Map(snapshot.members.map((member) => [member.id, member.displayName]));
   const rows = (summary?.results ?? []).filter((result) => filter === "alles" || result.kind === filter);
   const visibleExpenses = (bundle?.expenses ?? []).filter((expense) => {
-    if (filter === "alles") return true;
     const category = snapshot.categories.find((item) => item.id === expense.categoryId);
-    return category?.kind === filter;
+    return category?.kind === "variabel" && (filter === "alles" || filter === "variabel");
   });
-
-  async function bookAll() {
-    setBusy(true);
-    setError(null);
-    try {
-      await app.bookFixed({ year: cursor.year, month: cursor.month });
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : "Boeken mislukt");
-    } finally {
-      setBusy(false);
-    }
-  }
 
   return (
     <div className="grid gap-5">
@@ -103,16 +88,6 @@ export function MonthScreen() {
         ))}
       </div>
 
-      {summary && summary.unbookedFixed > 0 && filter !== "variabel" ? (
-        <Card className="grid gap-3 p-4 text-sm">
-          <p>{summary.unbookedFixed} vaste lasten hebben nog geen boeking. Die tellen nu als € 0, en gaan niet naar de spaarpot.</p>
-          <Button className="h-11" disabled={busy} onClick={() => void bookAll()}>
-            Boek alle vaste lasten
-          </Button>
-        </Card>
-      ) : null}
-      {error ? <p className="text-sm text-[#FF3B30]">{error}</p> : null}
-
       <Card>
         <ul className="divide-y divide-border">
           {rows.map((result) => {
@@ -133,7 +108,7 @@ export function MonthScreen() {
                     <div className="mt-1 h-1 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
                       <div className="h-full rounded-full" style={{ width: `${ratio * 100}%`, background: over ? "#FF3B30" : category?.color ?? "#34C759" }} />
                     </div>
-                    <p className="mt-1 text-[12px] text-muted-foreground">budget {formatEuro(result.budgetCents)}{result.included && result.potCents > 0 ? ` · ${formatEuro(result.potCents)} naar de pot bij afsluiten` : ""}{result.kind === "vast" && !result.included ? " · nog niet geboekt" : ""}</p>
+                    <p className="mt-1 text-[12px] text-muted-foreground">{result.kind === "vast" ? "vast maandbedrag, hoeft niet geboekt" : `budget ${formatEuro(result.budgetCents)}${result.potCents > 0 ? ` · ${formatEuro(result.potCents)} naar de pot bij afsluiten` : ""}`}</p>
                   </div>
                 </div>
               </li>
@@ -144,7 +119,9 @@ export function MonthScreen() {
 
       <section>
         <h2 className="mb-2 px-1 text-[13px] font-medium tracking-wide text-muted-foreground uppercase">Boekingen</h2>
-        {visibleExpenses.length === 0 ? (
+        {filter === "vast" ? (
+          <Card className="px-4 py-6 text-sm text-muted-foreground">Vaste lasten boek je niet. Het maandbedrag telt vanzelf mee.</Card>
+        ) : visibleExpenses.length === 0 ? (
           <Card className="px-4 py-6 text-sm text-muted-foreground">Nog geen boekingen in deze selectie.</Card>
         ) : (
           <Card>

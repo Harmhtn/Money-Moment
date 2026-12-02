@@ -90,7 +90,9 @@ export function CategoryPicker({
   onChange: (id: string) => void;
 }) {
   const [more, setMore] = useState(false);
-  const active = categories.filter((category) => !category.archived).sort((a, b) => a.sortOrder - b.sortOrder);
+  const active = categories
+    .filter((category) => !category.archived && (category.kind === "variabel" || category.id === value))
+    .sort((a, b) => a.sortOrder - b.sortOrder);
   const quick = active.filter((category) => category.quick);
   const rest = active.filter((category) => !category.quick);
   const selectedIsRest = rest.some((category) => category.id === value);

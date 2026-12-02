@@ -21,7 +21,7 @@ Een maand is **gelukt** als alle uitgaven samen niet boven het totaalbudget uitk
 
 De **spaarpot** krijgt bij het afsluiten wat er per categorie over is. Geef je in een categorie te veel uit, dan gaat dat bedrag er niet af van de pot. Een teruggave die groter is dan de uitgaven in die categorie vult de pot nooit met meer dan het budget van die categorie.
 
-Een vaste last die je nog niet geboekt hebt, telt niet als “over” en gaat dus niet vanzelf de pot in. Anders zou de hypotheek elke maand gespaard lijken. Op het maandscherm staat daarvoor “Boek alle vaste lasten”.
+Vaste lasten boek je niet. Het maandbedrag telt vanzelf, precies gelijk aan het budget, en gaat niet naar de spaarpot. Wat je zelf intoetst zijn de variabele uitgaven.
 
 Het budget rolt niet door. December begint weer op de afgesproken bedragen, ook als november geld overhield.
 
