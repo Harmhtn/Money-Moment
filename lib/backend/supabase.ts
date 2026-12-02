@@ -491,7 +491,7 @@ export const supabaseApi = {
   },
   subscribe(householdId: string, onChange: () => void): () => void {
     const supabase = getSupabase();
-    const channel = supabase.channel(`samen-${householdId}`);
+    const channel = supabase.channel(`moneymoment-${householdId}`);
     const tables = ["expenses", "budgets", "categories", "month_closes", "household_badges", "profiles"] as const;
     for (const table of tables) {
       channel.on("postgres_changes", { event: "*", schema: "public", table, filter: `household_id=eq.${householdId}` }, () => onChange());

@@ -1,6 +1,6 @@
 import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
 
-const USER_KEY = "samen.demoUser";
+const USER_KEY = "moneymoment.demoUser";
 
 export function demoUserId(): string | null {
   if (typeof window === "undefined") return null;

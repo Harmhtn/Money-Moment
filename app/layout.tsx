@@ -5,13 +5,13 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Samen",
+  title: "MoneyMoment",
   description: "Jullie gezamenlijke huishoudboek.",
-  applicationName: "Samen",
+  applicationName: "MoneyMoment",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Samen",
+    title: "MoneyMoment",
   },
   formatDetection: { telephone: false },
   icons: {

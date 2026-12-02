@@ -1,5 +1,7 @@
 # Voortgang
 
+De app heet MoneyMoment.
+
 ## Klaar
 
 - Database-schema, RLS per huishouden, uitnodigingscode en realtime-publicatie in `supabase/migrations/20261202120000_init.sql`.

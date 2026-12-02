@@ -40,7 +40,7 @@ function Access() {
 
   if (app.status === "unconfigured") {
     return (
-      <AccessShell title="Samen is nog niet gekoppeld">
+      <AccessShell title="MoneyMoment is nog niet gekoppeld">
         <p className="text-[15px] leading-6 text-muted-foreground">
           De site staat online, maar Supabase is nog niet ingevuld. Volg de stappen in de README: maak een gratis project, draai de SQL, en zet de twee omgevingsvariabelen bij Vercel.
         </p>
@@ -112,7 +112,7 @@ function Access() {
   }
 
   return (
-    <AccessShell title="Samen">
+    <AccessShell title="MoneyMoment">
       <p className="text-[15px] leading-6 text-muted-foreground">Jullie maand, samen bijgehouden. Geen score tegen elkaar.</p>
       {app.mode === "demo" ? (
         <div className="grid gap-3">
@@ -152,7 +152,7 @@ function Access() {
 function AccessShell({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-lg flex-col justify-center gap-4 px-5 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
-      <p className="text-sm font-medium text-primary">Samen</p>
+      <p className="text-sm font-medium text-primary">MoneyMoment</p>
       <h1 className="text-[34px] leading-tight font-bold tracking-tight">{title}</h1>
       {children}
     </main>

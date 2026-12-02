@@ -13,7 +13,7 @@ import type { Expense } from "@/lib/types";
 import { Flame } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const LAST_CATEGORY = "samen.lastCategory";
+const LAST_CATEGORY = "moneymoment.lastCategory";
 
 export function StartScreen() {
   const app = useHousehold();

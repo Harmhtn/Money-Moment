@@ -19,7 +19,7 @@ function chunk(type, data) {
   return out;
 }
 
-const S = ["01110", "10001", "10000", "01110", "00001", "10001", "01110"];
+const S = ["10001", "11011", "10101", "10001", "10001", "10001", "10001"];
 
 function png(size) {
   const raw = Buffer.alloc((size * 4 + 1) * size);

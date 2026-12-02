@@ -1,4 +1,4 @@
-# Samen
+# MoneyMoment
 
 Het gezamenlijke huishoudboek voor twee. Jullie boeken uitgaven met de hand, zien dezelfde maand, en sluiten die samen af. Er is geen wedstrijd tussen jullie: de reeks, de badges en de spaarpot zijn van het huishouden.
 
@@ -67,7 +67,7 @@ Dit is alleen een demo op die computer. Voor twee iPhones volg je de stappen hie
 ## Supabase, gratis
 
 1. Ga naar [supabase.com](https://supabase.com) en maak een account.
-2. Kies **New project**. Naam bijvoorbeeld `samen`. Kies een wachtwoord en bewaar dat ergens. Regio: Frankfurt, dat ligt het dichtst bij Nederland. Het project is even bezig met opstarten.
+2. Kies **New project**. Naam bijvoorbeeld `moneymoment`. Kies een wachtwoord en bewaar dat ergens. Regio: Frankfurt, dat ligt het dichtst bij Nederland. Het project is even bezig met opstarten.
 3. Open links **SQL Editor**, dan **New query**.
 4. Open op je computer het bestand `supabase/migrations/20261202120000_init.sql`, selecteer alles, kopieer het, en plak het in die query.
 5. Klik **Run**. Onderaan moet staan dat het gelukt is. Dit bestand mag je later nog een keer draaien; het maakt niets dubbel.
@@ -113,9 +113,9 @@ Daarna zien jullie dezelfde uitgaven. Een nieuwe boeking op de ene telefoon staa
 1. Open de site in Safari, niet in Chrome.
 2. Tik op het deel-icoon (het vierkant met de pijl omhoog).
 3. Tik **Zet op beginscherm** en dan **Voeg toe**.
-4. Open Samen daarna via dat icoon. Je blijft ingelogd.
+4. Open MoneyMoment daarna via dat icoon. Je blijft ingelogd.
 
-Doe dit op beide telefoons. Het icoon is blauw met een witte S.
+Doe dit op beide telefoons. Het icoon is blauw met een witte M.
 
 ## Wat de app bewust niet doet
 

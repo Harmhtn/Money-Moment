@@ -1,4 +1,4 @@
--- Samen, het gezamenlijke huishoudboek.
+-- MoneyMoment, het gezamenlijke huishoudboek.
 -- Plak dit hele bestand in de Supabase SQL-editor en klik op Run.
 -- Opnieuw uitvoeren kan: tabellen blijven staan, functies en regels worden ververst.
 

@@ -19,7 +19,7 @@ export function PotScreen() {
   return (
     <div className="grid gap-5">
       <header>
-        <p className="text-sm text-muted-foreground">Samen</p>
+        <p className="text-sm text-muted-foreground">MoneyMoment</p>
         <h1 className="text-[34px] leading-tight font-bold tracking-tight">Spaarpot</h1>
       </header>
       <Card className="p-5">

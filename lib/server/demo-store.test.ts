@@ -7,7 +7,7 @@ import { currentMonth, todayISO } from "../dates";
 import { DEMO_HARM_ID, DEMO_PARTNER_ID } from "../seed";
 import * as store from "./demo-store";
 
-process.env.DEMO_STATE_PATH = path.join(mkdtempSync(path.join(tmpdir(), "samen-")), "state.json");
+process.env.DEMO_STATE_PATH = path.join(mkdtempSync(path.join(tmpdir(), "moneymoment-")), "state.json");
 
 test("demo household lets either partner add, edit and delete", async () => {
   store.__clearDemoCacheForTests();
