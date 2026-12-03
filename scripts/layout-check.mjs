@@ -1,14 +1,31 @@
-import puppeteer from "puppeteer-core";
+import { execSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import puppeteer from "puppeteer-core";
+
+function commandPath(command) {
+  try {
+    return execSync(`command -v ${command}`, { encoding: "utf8" }).trim();
+  } catch {
+    return "";
+  }
+}
 
 const chrome = [
   process.env.CHROME_PATH,
+  commandPath("google-chrome"),
+  commandPath("google-chrome-stable"),
+  commandPath("chromium"),
+  commandPath("chromium-browser"),
   "/opt/google/chrome/chrome",
   "/usr/bin/google-chrome",
   "/usr/bin/chromium",
 ].find((path) => path && existsSync(path));
 
 if (!chrome) {
+  if (process.env.CI) {
+    console.error("Chrome ontbreekt. De layouttest mag in CI niet worden overgeslagen.");
+    process.exit(1);
+  }
   console.log("Layoutcheck overgeslagen: geen Chrome gevonden.");
   process.exit(0);
 }
@@ -26,12 +43,31 @@ const page = await browser.newPage();
 const failures = [];
 
 try {
+  await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await page.goto(base, { waitUntil: "domcontentloaded", timeout: 20000 });
+  await page.waitForFunction(
+    () => document.querySelector("[data-testid='demo-harm']") || document.querySelector("[data-testid='save-expense']"),
+    { timeout: 20000 },
+  );
   const demo = await page.$("[data-testid='demo-harm']");
   if (demo) {
     await demo.click();
     await page.waitForSelector("[data-testid='save-expense']", { timeout: 15000 });
   }
+
+  const blocked = await page.$eval("[data-testid='save-expense']", (button) => button.disabled);
+  if (!blocked) failures.push({ path: "/", check: "opslaan zonder categorie moet uit staan" });
+  await page.click("[data-testid='amount']");
+  await page.type("[data-testid='amount']", "12,50");
+  const stillBlocked = await page.$eval("[data-testid='save-expense']", (button) => button.disabled);
+  if (!stillBlocked) failures.push({ path: "/", check: "bedrag zonder categorie mag niet opgeslagen worden" });
+  await page.type("[data-testid='note']", "Weekboodschappen");
+  await page.click("[data-testid='category-boodschappen']");
+  await page.click("[data-testid='save-expense']");
+  await page.waitForFunction(() => document.body.innerText.includes("Weekboodschappen") && document.body.innerText.includes("12,50"), {
+    timeout: 15000,
+  });
+  console.log("ok boeking met notitie");
 
   for (const width of widths) {
     await page.setViewport({ width, height: 844, isMobile: true, hasTouch: true });

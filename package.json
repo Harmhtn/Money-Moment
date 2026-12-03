@@ -8,7 +8,8 @@
     "start": "next start -p 43123",
     "lint": "eslint",
     "test": "tsx --test lib/gamification.test.ts lib/export.test.ts lib/server/demo-store.test.ts",
-    "test:layout": "node scripts/layout-check.mjs"
+    "test:layout": "node scripts/layout-check.mjs",
+    "test:secrets": "node scripts/no-secrets.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

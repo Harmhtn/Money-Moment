@@ -117,6 +117,21 @@ Daarna zien jullie dezelfde uitgaven. Een nieuwe boeking op de ene telefoon staa
 
 Doe dit op beide telefoons. Het icoon is blauw met een witte M.
 
+## Controle voor de live site
+
+Bij elke push naar GitHub draait een controle: de app bouwt, de rekenregels en de export kloppen, er staat geen geheime sleutel in de site, een boeking met notitie verschijnt in de lijst, en de schermen passen op een telefoon.
+
+Vercel zet die versie pas op het live adres als die controle groen is. Een rode controle laat de vorige versie staan.
+
+De eerste keer kies je die controle zelf:
+
+1. Open het project in Vercel.
+2. Ga naar **Settings**, dan **Deployment Checks**.
+3. Kies **Add Checks**, dan **GitHub**.
+4. Vink **Basiscontroles** aan en sla op.
+
+Die naam verschijnt nadat de eerste push de controle heeft gedraaid. Bij **Production** moet automatische publicatie aan staan, anders houdt Vercel de nieuwe versie niet tegen.
+
 ## Wat de app bewust niet doet
 
 Geen koppeling met de bank, geen CSV, geen advertenties, geen statistiek van bezoekers, en geen betaalde dienst. Twee mensen op het gratis plan van Supabase en Vercel is genoeg.
