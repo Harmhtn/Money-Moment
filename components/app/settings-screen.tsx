@@ -5,6 +5,8 @@ import { Card, FieldLabel } from "@/components/app/widgets";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { buildExport, exportFilename } from "@/lib/export";
+import { reloadLatestVersion } from "@/lib/reload-app";
+import { APP_VERSION } from "@/lib/version";
 import { todayISO } from "@/lib/dates";
 import { DEMO_HARM_ID, DEMO_PARTNER_ID } from "@/lib/seed";
 import { useEffect, useState } from "react";
@@ -160,6 +162,16 @@ export function SettingsScreen() {
 
       {notice ? <p className="text-sm text-[#34C759]" role="status">{notice}</p> : null}
       {error ? <p className="text-sm text-[#FF3B30]">{error}</p> : null}
+
+      <Card className="grid gap-3 p-4">
+        <h2 className="font-medium">Laatste versie</h2>
+        <p className="text-sm leading-5 text-muted-foreground">
+          Nu staat hier versie {APP_VERSION}. De knop wist de bewaarde pagina en laadt MoneyMoment opnieuw. Je boekingen blijven staan.
+        </p>
+        <Button className="h-11" disabled={busy} onClick={() => void reloadLatestVersion()}>
+          Haal de laatste versie op
+        </Button>
+      </Card>
 
       <Button variant="secondary" className="h-12 text-base" onClick={() => void app.signOut()}>
         Log uit
