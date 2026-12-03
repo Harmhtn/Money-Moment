@@ -6,6 +6,7 @@ import { Shell } from "@/components/app/shell";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { DEMO_HARM_ID, DEMO_PARTNER_ID } from "@/lib/seed";
+import { APP_VERSION } from "@/lib/version";
 import { useState } from "react";
 
 export function AppFrame({ children }: { children: React.ReactNode }) {
@@ -155,6 +156,7 @@ function AccessShell({ title, children }: { title: string; children: React.React
       <p className="text-sm font-medium text-primary">MoneyMoment</p>
       <h1 className="text-[34px] leading-tight font-bold tracking-tight">{title}</h1>
       {children}
+      <p className="mt-auto pt-6 text-center text-[11px] text-muted-foreground">versie {APP_VERSION}</p>
     </main>
   );
 }

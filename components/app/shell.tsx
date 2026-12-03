@@ -1,6 +1,7 @@
 "use client";
 
 import { useHousehold } from "@/components/app/provider";
+import { APP_VERSION } from "@/lib/version";
 import { Calendar, Ellipsis, House, PiggyBank, SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -24,7 +25,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { error, clearError } = useHousehold();
   return (
     <div className="mx-auto min-h-dvh w-full min-w-0 max-w-lg">
-      <div className="w-full min-w-0 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+      <div className="w-full min-w-0 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(6.75rem+env(safe-area-inset-bottom))]">
         {error ? (
           <button
             type="button"
@@ -59,6 +60,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
             );
           })}
         </ul>
+        <p className="pb-1 text-center text-[11px] text-muted-foreground">versie {APP_VERSION}</p>
       </nav>
     </div>
   );
