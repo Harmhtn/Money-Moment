@@ -68,11 +68,11 @@ export function BudgetScreen() {
 
   return (
     <div className="grid w-full min-w-0 gap-5">
-      <div className="flex items-center justify-between">
+      <div className="flex min-w-0 items-center justify-between gap-2">
         <button type="button" aria-label="Vorige maand" className="grid size-11 place-items-center rounded-full bg-card disabled:opacity-30" disabled={monthIndex(cursor.year, cursor.month) <= monthIndex(2024, 1)} onClick={() => setCursor(addMonths(cursor.year, cursor.month, -1))}>
           <ChevronLeft />
         </button>
-        <div className="text-center">
+        <div className="min-w-0 text-center">
           <h1 className="text-2xl font-bold tracking-tight">Budget</h1>
           <p className="text-sm text-muted-foreground">{monthTitle(cursor.year, cursor.month)}</p>
         </div>
@@ -96,13 +96,13 @@ export function BudgetScreen() {
                   const custom = rows.some((row) => row.categoryId === category.id);
                   return (
                     <li key={category.id}>
-                      <button type="button" className="flex w-full items-center gap-3 px-4 py-3 text-left" onClick={() => open(category)}>
+                      <button type="button" className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-left" onClick={() => open(category)}>
                         <CategoryIcon name={category.icon} color={category.color} size={28} />
                         <span className="min-w-0 flex-1">
-                          <span className="block truncate font-medium">{category.name}</span>
+                          <span className="block break-words font-medium">{category.name}</span>
                           {custom ? <span className="text-[12px] text-muted-foreground">alleen deze maand aangepast</span> : null}
                         </span>
-                        <span className="tabular-nums font-semibold">{formatEuro(amountCents)}</span>
+                        <span className="shrink-0 tabular-nums font-semibold">{formatEuro(amountCents)}</span>
                       </button>
                     </li>
                   );

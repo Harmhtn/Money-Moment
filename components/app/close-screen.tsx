@@ -102,9 +102,9 @@ export function CloseScreen() {
                 {summary.results.map((result) => {
                   const delta = result.budgetCents - result.spentCents;
                   return (
-                    <li key={result.categoryId} className="flex items-center justify-between gap-3 px-4 py-3 text-sm">
-                      <span className="min-w-0">
-                        <span className="block truncate font-medium">{result.name}</span>
+                    <li key={result.categoryId} className="flex min-w-0 items-center justify-between gap-3 px-4 py-3 text-sm">
+                      <span className="min-w-0 flex-1">
+                        <span className="block break-words font-medium">{result.name}</span>
                         <span className="text-[12px] text-muted-foreground">
                           {result.kind === "vast" ? "vast maandbedrag" : `${formatEuro(result.spentCents)} van ${formatEuro(result.budgetCents)}`}
                         </span>

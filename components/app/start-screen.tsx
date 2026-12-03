@@ -138,7 +138,7 @@ export function StartScreen() {
                 placeholder="0,00"
                 value={amount}
                 onChange={(event) => setAmount(event.target.value)}
-                className="h-14 border-0 bg-transparent px-0 text-4xl font-semibold tabular-nums shadow-none focus-visible:ring-0 md:text-4xl"
+                className="h-14 w-full min-w-0 max-w-full border-0 bg-transparent px-0 text-4xl font-semibold tabular-nums shadow-none focus-visible:ring-0 md:text-4xl"
                 aria-describedby="bedrag-hulp"
               />
             </div>
@@ -200,8 +200,8 @@ export function StartScreen() {
                     <button type="button" className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-left active:bg-black/5" onClick={() => setEditing(expense)}>
                       <CategoryIcon name={category?.icon ?? "Ellipsis"} color={category?.color ?? "#8E8E93"} />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{expense.merchant || category?.name}</span>
-                        <span className="block truncate text-[13px] text-muted-foreground">
+                        <span className="block break-words font-medium">{expense.merchant || category?.name}</span>
+                        <span className="block break-words text-[13px] text-muted-foreground">
                           {category?.name}
                           {expense.note ? ` · ${expense.note}` : ""} · {names.get(expense.createdBy) ?? "Een van jullie"}
                         </span>

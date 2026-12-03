@@ -56,7 +56,7 @@ export function MonthScreen() {
         <button type="button" aria-label="Vorige maand" className="grid size-11 place-items-center rounded-full bg-card disabled:opacity-30" disabled={monthIndex(cursor.year, cursor.month) <= monthIndex(2024, 1)} onClick={() => setCursor(addMonths(cursor.year, cursor.month, -1))}>
           <ChevronLeft />
         </button>
-        <h1 className="min-w-0 truncate text-center text-2xl font-bold tracking-tight">{monthTitle(cursor.year, cursor.month)}</h1>
+        <h1 className="min-w-0 text-center text-xl font-bold tracking-tight break-words">{monthTitle(cursor.year, cursor.month)}</h1>
         <button type="button" aria-label="Volgende maand" className="grid size-11 place-items-center rounded-full bg-card disabled:opacity-30" disabled={monthIndex(cursor.year, cursor.month) >= monthIndex(max.year, max.month)} onClick={() => setCursor(addMonths(cursor.year, cursor.month, 1))}>
           <ChevronRight />
         </button>
@@ -82,7 +82,7 @@ export function MonthScreen() {
           ["vast", "Vast"],
           ["alles", "Alles"],
         ] as const).map(([value, label]) => (
-          <button key={value} type="button" role="tab" aria-selected={filter === value} className={`h-9 rounded-lg text-sm font-medium ${filter === value ? "bg-primary text-primary-foreground" : ""}`} onClick={() => setFilter(value)}>
+          <button key={value} type="button" role="tab" aria-selected={filter === value} className={`h-9 min-w-0 rounded-lg px-1 text-sm font-medium ${filter === value ? "bg-primary text-primary-foreground" : ""}`} onClick={() => setFilter(value)}>
             {label}
           </button>
         ))}
@@ -99,8 +99,8 @@ export function MonthScreen() {
                 <div className="flex min-w-0 items-center gap-3">
                   <CategoryIcon name={category?.icon ?? "Ellipsis"} color={category?.color ?? "#8E8E93"} size={28} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex min-w-0 items-baseline justify-between gap-2">
-                      <span className="min-w-0 truncate font-medium">{result.name}</span>
+                    <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                      <span className="min-w-0 break-words font-medium">{result.name}</span>
                       <span className={`shrink-0 tabular-nums text-sm ${over ? "text-[#FF3B30]" : "text-muted-foreground"}`}>
                         {formatEuro(result.spentCents)}
                       </span>
@@ -132,13 +132,13 @@ export function MonthScreen() {
                   <li key={expense.id}>
                     <button type="button" className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-left" onClick={() => setEditing(expense)}>
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate font-medium">{expense.merchant || category?.name}</span>
-                        <span className="block truncate text-[13px] text-muted-foreground">
+                        <span className="block break-words font-medium">{expense.merchant || category?.name}</span>
+                        <span className="block break-words text-[13px] text-muted-foreground">
                           {shortDate(expense.spentOn)} · {category?.name}
                           {expense.note ? ` · ${expense.note}` : ""} · {names.get(expense.createdBy)}
                         </span>
                       </span>
-                      <span className={`tabular-nums font-semibold ${expense.amountCents < 0 ? "text-[#34C759]" : ""}`}>{formatEuro(expense.amountCents)}</span>
+                      <span className={`shrink-0 tabular-nums font-semibold ${expense.amountCents < 0 ? "text-[#34C759]" : ""}`}>{formatEuro(expense.amountCents)}</span>
                     </button>
                   </li>
                 );

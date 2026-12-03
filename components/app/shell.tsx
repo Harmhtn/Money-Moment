@@ -25,7 +25,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const { error, clearError } = useHousehold();
   return (
     <div className="mx-auto min-h-dvh w-full min-w-0 max-w-lg">
-      <div className="w-full min-w-0 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(6.75rem+env(safe-area-inset-bottom))]">
+      <div className="w-full min-w-0 pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(1rem,env(safe-area-inset-right))] pb-[calc(6.75rem+env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]">
         {error ? (
           <button
             type="button"

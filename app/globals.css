@@ -123,18 +123,35 @@
   }
   html {
     @apply font-sans;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
     touch-action: manipulation;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }
   body {
     @apply bg-background text-foreground;
+    width: 100%;
+    max-width: 100%;
     min-height: 100dvh;
-    overflow-x: hidden;
+    overflow-x: clip;
     overscroll-behavior-y: none;
   }
-  input, button, textarea {
+  input, button, textarea, select {
     font: inherit;
+    max-width: 100%;
+  }
+  input, textarea, select {
+    min-width: 0;
+  }
+  .grid > *,
+  .flex > * {
+    min-width: 0;
+  }
+  p, h1, h2, button, a, span, li {
+    overflow-wrap: anywhere;
   }
 }
 

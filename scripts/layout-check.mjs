@@ -86,6 +86,14 @@ try {
           }
           return false;
         };
+        if (document.documentElement.scrollWidth > viewWidth + 1) {
+          bad.push({
+            text: "pagina breder dan het scherm",
+            right: document.documentElement.scrollWidth,
+            left: 0,
+            width: document.documentElement.scrollWidth,
+          });
+        }
         for (const el of document.body.querySelectorAll("*")) {
           const box = el.getBoundingClientRect();
           if (box.width < 2 || box.height < 2) continue;
@@ -93,6 +101,18 @@ try {
           if (box.right > viewWidth + 1 || box.left < -1) {
             bad.push({
               text: (el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60),
+              right: Math.round(box.right),
+              left: Math.round(box.left),
+              width: Math.round(box.width),
+            });
+            continue;
+          }
+          if (el === document.body || el === document.documentElement) continue;
+          const style = getComputedStyle(el);
+          const clips = style.overflowX === "hidden" || style.overflowX === "clip";
+          if (clips && el.clientWidth > 0 && el.scrollWidth > el.clientWidth + 4) {
+            bad.push({
+              text: `afgekapt: ${(el.textContent || "").trim().replace(/\s+/g, " ").slice(0, 60)}`,
               right: Math.round(box.right),
               left: Math.round(box.left),
               width: Math.round(box.width),

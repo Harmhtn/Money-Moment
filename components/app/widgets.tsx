@@ -99,7 +99,7 @@ export function CategoryPicker({
   const shown = more || selectedIsRest ? active : quick;
   return (
     <div className="w-full min-w-0">
-      <div className="flex w-full min-w-0 gap-2 overflow-x-auto pb-1 scrollbar-none" role="group" aria-label="Categorie">
+      <div className="flex w-full min-w-0 flex-wrap gap-2" role="group" aria-label="Categorie">
         {shown.map((category) => {
           const selected = value === category.id;
           return (
@@ -109,10 +109,10 @@ export function CategoryPicker({
               aria-pressed={selected}
               data-testid={`category-${category.slug}`}
               onClick={() => onChange(category.id)}
-              className={`flex h-11 shrink-0 items-center gap-2 rounded-full px-3 text-sm ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground"}`}
+              className={`flex max-w-full min-h-11 items-center gap-2 rounded-full px-3 py-2 text-left text-sm ${selected ? "bg-primary text-primary-foreground" : "bg-secondary text-foreground"}`}
             >
               <CategoryIcon name={category.icon} color={selected ? "#fff" : category.color} size={22} />
-              {category.name}
+              <span className="min-w-0 break-words">{category.name}</span>
             </button>
           );
         })}
@@ -131,9 +131,9 @@ export function Meter({ spent, budget, label }: { spent: number; budget: number;
   const over = spent > budget;
   return (
     <div className="min-w-0">
-      <div className="flex min-w-0 items-baseline justify-between gap-3 text-sm">
-        <span className="shrink-0">{label}</span>
-        <span className={`min-w-0 text-right tabular-nums ${over ? "font-medium text-[#FF3B30]" : "text-muted-foreground"}`}>
+      <div className="flex min-w-0 flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 text-sm">
+        <span>{label}</span>
+        <span className={`max-w-full text-right break-words tabular-nums ${over ? "font-medium text-[#FF3B30]" : "text-muted-foreground"}`}>
           {formatEuro(spent)} van {formatEuro(budget)}
         </span>
       </div>
