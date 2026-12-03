@@ -10,7 +10,7 @@ De app is een website die je op de iPhone op het beginscherm zet. Hij werkt in S
 - **Maand.** Totaal, variabel en vast, per categorie een balk. Tik een boeking om hem te wijzigen of te verwijderen. Met de pijlen ga je naar een andere maand, ook een eerdere.
 - **Budget.** Het bedrag per categorie. Alleen deze maand, of deze maand en daarna. Een nieuwe maand begint weer op dat startbedrag. Wat overbleef schuift niet mee.
 - **Spaarpot.** Het opgespaarde restant, de reeks, alle badges met uitleg, en de afgesloten maanden.
-- **Meer.** Jullie namen, de naam van het huishouden, de uitnodigingscode en uitloggen.
+- **Meer.** Jullie namen, de naam van het huishouden, de uitnodigingscode, een export van alle gegevens en uitloggen.
 - **Maandafsluiting.** Het overzicht van de maand, wat er naar de spaarpot gaat, en nieuwe badges. Open je die vanuit Maand.
 
 Inloggen en “huishouden starten of met een code meedoen” zie je alleen de eerste keer.

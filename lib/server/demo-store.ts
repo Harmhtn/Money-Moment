@@ -1,6 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { inMonth, todayISO } from "@/lib/dates";
+import type { ExportSource } from "@/lib/export";
 import { evaluateBadges, mergeBadges, resolveBudget, summarizeMonth } from "@/lib/gamification";
 import { buildDemoState, DEMO_HARM_ID, DEMO_PARTNER_ID, type DemoState } from "@/lib/seed";
 import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
@@ -346,6 +347,21 @@ export function demoUpdateHousehold(userId: string, name: string, months: MonthK
     state.household.name = next;
     return view(state, userId, months);
   });
+}
+
+export function demoExport(userId: string): Promise<ExportSource> {
+  return withState((state) => {
+    assertMember(state, userId);
+    return {
+      exportedAt: new Date().toISOString(),
+      householdName: state.household.name,
+      members: state.profiles.map((profile) => ({ id: profile.id, name: profile.displayName })),
+      categories: state.categories,
+      expenses: state.expenses,
+      budgetRows: state.budgetRows,
+      closes: state.closes,
+    };
+  }, false);
 }
 
 export function demoReset(userId: string, months: MonthKey[]): Promise<AppSnapshot> {

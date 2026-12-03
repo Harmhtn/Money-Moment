@@ -1,4 +1,5 @@
 import { daysInMonth, isoDate, todayISO } from "@/lib/dates";
+import type { ExportSource } from "@/lib/export";
 import { evaluateBadges, mergeBadges, resolveBudget, summarizeMonth } from "@/lib/gamification";
 import type {
   AppSnapshot,
@@ -276,6 +277,27 @@ async function recomputeMonth(householdId: string, year: number, month: number, 
   await persistBadges(householdId, (closes.data ?? []).map((row) => mapClose(row)), memberCount);
 }
 
+async function fetchAllRows(
+  table: "expenses" | "budgets" | "month_closes",
+  householdId: string,
+): Promise<Record<string, unknown>[]> {
+  const supabase = getSupabase();
+  const pageSize = 1000;
+  const rows: Record<string, unknown>[] = [];
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from(table)
+      .select("*")
+      .eq("household_id", householdId)
+      .range(from, from + pageSize - 1);
+    if (error) throw new Error(translate(error.message));
+    const page = (data ?? []) as Record<string, unknown>[];
+    rows.push(...page);
+    if (page.length < pageSize) break;
+  }
+  return rows;
+}
+
 async function ready(months: MonthKey[]): Promise<AppSnapshot> {
   const session = await loadReady(months);
   if (session.kind !== "ready") throw new Error("Log opnieuw in");
@@ -482,6 +504,36 @@ export const supabaseApi = {
     const { error } = await getSupabase().from("profiles").update({ display_name: displayName.trim() }).eq("id", userId);
     if (error) throw new Error(translate(error.message));
     return ready(months);
+  },
+  async exportData(): Promise<ExportSource> {
+    const { householdId } = await requireMember();
+    const supabase = getSupabase();
+    const [household, members, categories, expenses, budgets, closes] = await Promise.all([
+      supabase.from("households").select("name").eq("id", householdId).single(),
+      supabase.from("profiles").select("id, display_name").eq("household_id", householdId),
+      supabase.from("categories").select("*").eq("household_id", householdId),
+      fetchAllRows("expenses", householdId),
+      fetchAllRows("budgets", householdId),
+      fetchAllRows("month_closes", householdId),
+    ]);
+    if (household.error) throw new Error(translate(household.error.message));
+    if (members.error) throw new Error(translate(members.error.message));
+    if (categories.error) throw new Error(translate(categories.error.message));
+    return {
+      exportedAt: new Date().toISOString(),
+      householdName: String(household.data?.name ?? "Ons huishouden"),
+      members: (members.data ?? []).map((row) => ({ id: String(row.id), name: String(row.display_name) })),
+      categories: (categories.data ?? []).map((row) => mapCategory(row)),
+      expenses: expenses.map((row) => mapExpense(row)),
+      budgetRows: budgets.map((row) => ({
+        id: String(row.id),
+        categoryId: String(row.category_id),
+        year: Number(row.year),
+        month: Number(row.month),
+        amountCents: Number(row.amount_cents),
+      })),
+      closes: closes.map((row) => mapClose(row)),
+    };
   },
   async updateHousehold(name: string, months: MonthKey[]): Promise<AppSnapshot> {
     const { householdId } = await requireMember();

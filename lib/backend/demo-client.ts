@@ -1,3 +1,4 @@
+import type { ExportSource } from "@/lib/export";
 import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
 
 const USER_KEY = "moneymoment.demoUser";
@@ -15,13 +16,13 @@ export function clearDemoUser(): void {
   window.localStorage.removeItem(USER_KEY);
 }
 
-async function post(body: Record<string, unknown>): Promise<AppSnapshot> {
+async function post<T>(body: Record<string, unknown>): Promise<T> {
   const response = await fetch("/api/demo", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
   });
-  const json = (await response.json().catch(() => ({}))) as AppSnapshot & { error?: string };
+  const json = (await response.json().catch(() => ({}))) as T & { error?: string };
   if (!response.ok) throw new Error(json.error ?? "Er ging iets mis");
   return json;
 }
@@ -29,7 +30,7 @@ async function post(body: Record<string, unknown>): Promise<AppSnapshot> {
 function withUser(action: string, months: MonthKey[], extra: Record<string, unknown> = {}): Promise<AppSnapshot> {
   const userId = demoUserId();
   if (!userId) throw new Error("Kies eerst wie je bent");
-  return post({ action, userId, months, ...extra });
+  return post<AppSnapshot>({ action, userId, months, ...extra });
 }
 
 export const demoApi = {
@@ -49,4 +50,9 @@ export const demoApi = {
   updateProfile: (displayName: string, months: MonthKey[]) => withUser("updateProfile", months, { displayName }),
   updateHousehold: (name: string, months: MonthKey[]) => withUser("updateHousehold", months, { name }),
   reset: (months: MonthKey[]) => withUser("reset", months),
+  exportData: (): Promise<ExportSource> => {
+    const userId = demoUserId();
+    if (!userId) throw new Error("Kies eerst wie je bent");
+    return post<ExportSource>({ action: "export", userId, months: [] });
+  },
 };

@@ -32,6 +32,7 @@ type HouseholdContextValue = {
   updateProfile: (displayName: string) => Promise<void>;
   updateHousehold: (name: string) => Promise<void>;
   resetDemo: () => Promise<void>;
+  exportData: () => Promise<import("@/lib/export").ExportSource>;
 };
 
 const HouseholdContext = createContext<HouseholdContextValue | null>(null);
@@ -264,6 +265,7 @@ export function HouseholdProvider({ children }: { children: React.ReactNode }) {
       updateHousehold: (name) =>
         mutate((months) => (mode === "demo" ? demoApi.updateHousehold(name, months) : supabaseApi.updateHousehold(name, months))),
       resetDemo: () => mutate((months) => demoApi.reset(months)),
+      exportData: () => (mode === "demo" ? demoApi.exportData() : supabaseApi.exportData()),
     }),
     [applySnapshot, ensureMonth, mode, mutate, snapshot, status, error],
   );

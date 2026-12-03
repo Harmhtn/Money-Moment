@@ -4,6 +4,8 @@ import { useHousehold } from "@/components/app/provider";
 import { Card, FieldLabel } from "@/components/app/widgets";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { buildExport, exportFilename } from "@/lib/export";
+import { todayISO } from "@/lib/dates";
 import { DEMO_HARM_ID, DEMO_PARTNER_ID } from "@/lib/seed";
 import { useEffect, useState } from "react";
 
@@ -110,6 +112,51 @@ export function SettingsScreen() {
           </Button>
         </Card>
       ) : null}
+
+      <Card className="grid gap-3 p-4">
+        <h2 className="font-medium">Gegevens exporteren</h2>
+        <p className="text-sm leading-5 text-muted-foreground">
+          Download alle boekingen, notities, budgetten en afsluitingen. Dat bestand kun je aan een bot geven voor een analyse. Het blijft op je telefoon; er wordt niets doorgestuurd.
+        </p>
+        <Button
+          className="h-11"
+          disabled={busy}
+          onClick={() => {
+            setBusy(true);
+            setError(null);
+            void (async () => {
+              try {
+                const source = await app.exportData();
+                const file = new File([JSON.stringify(buildExport(source), null, 2)], exportFilename(todayISO()), {
+                  type: "application/json",
+                });
+                if (typeof navigator.share === "function" && navigator.canShare?.({ files: [file] })) {
+                  try {
+                    await navigator.share({ files: [file], title: "MoneyMoment export" });
+                  } catch (caught) {
+                    if (caught instanceof DOMException && caught.name === "AbortError") return;
+                    throw caught;
+                  }
+                } else {
+                  const url = URL.createObjectURL(file);
+                  const link = document.createElement("a");
+                  link.href = url;
+                  link.download = file.name;
+                  link.click();
+                  URL.revokeObjectURL(url);
+                }
+                setNotice("Export bewaard");
+              } catch (caught) {
+                setError(caught instanceof Error ? caught.message : "Exporteren mislukt");
+              } finally {
+                setBusy(false);
+              }
+            })();
+          }}
+        >
+          Exporteer gegevens
+        </Button>
+      </Card>
 
       {notice ? <p className="text-sm text-[#34C759]" role="status">{notice}</p> : null}
       {error ? <p className="text-sm text-[#FF3B30]">{error}</p> : null}

@@ -4,6 +4,7 @@ import {
   demoCloseMonth,
   demoCreateInvite,
   demoDeleteExpense,
+  demoExport,
   demoReset,
   demoSetBudget,
   demoState,
@@ -86,6 +87,8 @@ export async function POST(request: Request) {
         return NextResponse.json(await demoUpdateProfile(userId, String(body.displayName ?? ""), months));
       case "updateHousehold":
         return NextResponse.json(await demoUpdateHousehold(userId, String(body.name ?? ""), months));
+      case "export":
+        return NextResponse.json(await demoExport(userId));
       case "reset":
         return NextResponse.json(await demoReset(userId, months));
       default:
