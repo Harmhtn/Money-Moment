@@ -134,7 +134,8 @@ export function MonthScreen() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{expense.merchant || category?.name}</span>
                         <span className="block truncate text-[13px] text-muted-foreground">
-                          {shortDate(expense.spentOn)} · {category?.name} · {names.get(expense.createdBy)}
+                          {shortDate(expense.spentOn)} · {category?.name}
+                          {expense.note ? ` · ${expense.note}` : ""} · {names.get(expense.createdBy)}
                         </span>
                       </span>
                       <span className={`tabular-nums font-semibold ${expense.amountCents < 0 ? "text-[#34C759]" : ""}`}>{formatEuro(expense.amountCents)}</span>

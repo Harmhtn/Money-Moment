@@ -23,6 +23,7 @@ export function StartScreen() {
   const [refund, setRefund] = useState(false);
   const [categoryId, setCategoryId] = useState<string | null>(null);
   const [merchant, setMerchant] = useState("");
+  const [note, setNote] = useState("");
   const [date, setDate] = useState(todayISO());
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -85,13 +86,14 @@ export function StartScreen() {
         categoryId,
         amountCents: refund ? -Math.abs(parsed) : Math.abs(parsed),
         merchant,
-        note: "",
+        note,
         spentOn: date,
       });
       window.localStorage.setItem(LAST_CATEGORY, categoryId);
       haptic(10);
       setAmount("");
       setMerchant("");
+      setNote("");
       setRefund(false);
       setDate(todayISO());
       setNotice(date === todayISO() ? "Geboekt" : `Geboekt op ${shortDate(date)}`);
@@ -170,6 +172,10 @@ export function StartScreen() {
               <Input id="datum" type="date" value={date} onChange={(event) => setDate(event.target.value)} className="h-12 text-base md:text-base" required />
             </div>
           </div>
+          <div>
+            <FieldLabel htmlFor="notitie">Notitie, optioneel</FieldLabel>
+            <Input id="notitie" data-testid="note" placeholder="Bijvoorbeeld weekboodschappen" value={note} onChange={(event) => setNote(event.target.value)} className="h-12 text-base md:text-base" maxLength={200} />
+          </div>
           {error ? <p className="text-sm text-[#FF3B30]">{error}</p> : null}
           {notice ? <p className="text-sm text-[#34C759]" role="status">{notice}</p> : null}
           <Button type="submit" data-testid="save-expense" className="h-12 text-base font-semibold" disabled={busy || !categoryId}>
@@ -196,7 +202,8 @@ export function StartScreen() {
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{expense.merchant || category?.name}</span>
                         <span className="block truncate text-[13px] text-muted-foreground">
-                          {category?.name} · {names.get(expense.createdBy) ?? "Een van jullie"}
+                          {category?.name}
+                          {expense.note ? ` · ${expense.note}` : ""} · {names.get(expense.createdBy) ?? "Een van jullie"}
                         </span>
                       </span>
                       <span className={`tabular-nums font-semibold ${expense.amountCents < 0 ? "text-[#34C759]" : ""}`}>

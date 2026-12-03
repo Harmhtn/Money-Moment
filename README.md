@@ -6,7 +6,7 @@ De app is een website die je op de iPhone op het beginscherm zet. Hij werkt in S
 
 ## Schermen
 
-- **Start.** Hier boek je een uitgave: bedrag, categorie, Bewaar. De winkel en de datum zijn optioneel. Vandaag staat eronder, plus hoeveel van het variabele budget op is, de reeks en de spaarpot.
+- **Start.** Hier boek je een uitgave: bedrag, categorie, Bewaar. Winkel, datum en notitie zijn optioneel en vul je meteen in. Vandaag staat eronder, plus hoeveel van het variabele budget op is, de reeks en de spaarpot.
 - **Maand.** Totaal, variabel en vast, per categorie een balk. Tik een boeking om hem te wijzigen of te verwijderen. Met de pijlen ga je naar een andere maand, ook een eerdere.
 - **Budget.** Het bedrag per categorie. Alleen deze maand, of deze maand en daarna. Een nieuwe maand begint weer op dat startbedrag. Wat overbleef schuift niet mee.
 - **Spaarpot.** Het opgespaarde restant, de reeks, alle badges met uitleg, en de afgesloten maanden.
