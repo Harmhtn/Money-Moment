@@ -197,7 +197,7 @@ export function StartScreen() {
                 const category = snapshot.categories.find((item) => item.id === expense.categoryId);
                 return (
                   <li key={expense.id}>
-                    <button type="button" className="flex w-full items-center gap-3 px-4 py-3 text-left active:bg-black/5" onClick={() => setEditing(expense)}>
+                    <button type="button" className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-left active:bg-black/5" onClick={() => setEditing(expense)}>
                       <CategoryIcon name={category?.icon ?? "Ellipsis"} color={category?.color ?? "#8E8E93"} />
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{expense.merchant || category?.name}</span>

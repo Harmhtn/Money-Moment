@@ -67,7 +67,7 @@ export function BudgetScreen() {
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="grid w-full min-w-0 gap-5">
       <div className="flex items-center justify-between">
         <button type="button" aria-label="Vorige maand" className="grid size-11 place-items-center rounded-full bg-card disabled:opacity-30" disabled={monthIndex(cursor.year, cursor.month) <= monthIndex(2024, 1)} onClick={() => setCursor(addMonths(cursor.year, cursor.month, -1))}>
           <ChevronLeft />

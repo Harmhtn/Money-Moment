@@ -130,10 +130,10 @@ export function Meter({ spent, budget, label }: { spent: number; budget: number;
   const ratio = budget <= 0 ? 0 : Math.min(Math.max(spent, 0) / budget, 1);
   const over = spent > budget;
   return (
-    <div>
-      <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span>{label}</span>
-        <span className={`tabular-nums ${over ? "font-medium text-[#FF3B30]" : "text-muted-foreground"}`}>
+    <div className="min-w-0">
+      <div className="flex min-w-0 items-baseline justify-between gap-3 text-sm">
+        <span className="shrink-0">{label}</span>
+        <span className={`min-w-0 text-right tabular-nums ${over ? "font-medium text-[#FF3B30]" : "text-muted-foreground"}`}>
           {formatEuro(spent)} van {formatEuro(budget)}
         </span>
       </div>

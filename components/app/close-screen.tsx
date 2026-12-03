@@ -64,7 +64,7 @@ export function CloseScreen() {
   }
 
   return (
-    <div className="grid gap-5">
+    <div className="grid w-full min-w-0 gap-5">
       <Confetti show={showFeast} />
       <header>
         <p className="text-sm text-muted-foreground">Maandafsluiting</p>

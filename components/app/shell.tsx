@@ -23,8 +23,8 @@ export function Shell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { error, clearError } = useHousehold();
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-lg overflow-x-clip">
-      <div className="min-w-0 overflow-x-clip px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
+    <div className="mx-auto min-h-dvh w-full min-w-0 max-w-lg">
+      <div className="w-full min-w-0 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[calc(5.5rem+env(safe-area-inset-bottom))]">
         {error ? (
           <button
             type="button"

@@ -7,7 +7,8 @@
     "build": "next build --turbopack",
     "start": "next start -p 43123",
     "lint": "eslint",
-    "test": "tsx --test lib/gamification.test.ts lib/export.test.ts lib/server/demo-store.test.ts"
+    "test": "tsx --test lib/gamification.test.ts lib/export.test.ts lib/server/demo-store.test.ts",
+    "test:layout": "node scripts/layout-check.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.5.29",
+    "puppeteer-core": "^26.0.0",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

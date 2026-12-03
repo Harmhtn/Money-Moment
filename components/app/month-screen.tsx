@@ -51,12 +51,12 @@ export function MonthScreen() {
   });
 
   return (
-    <div className="grid gap-5">
-      <div className="flex items-center justify-between">
+    <div className="grid w-full min-w-0 gap-5">
+      <div className="flex min-w-0 items-center justify-between gap-2">
         <button type="button" aria-label="Vorige maand" className="grid size-11 place-items-center rounded-full bg-card disabled:opacity-30" disabled={monthIndex(cursor.year, cursor.month) <= monthIndex(2024, 1)} onClick={() => setCursor(addMonths(cursor.year, cursor.month, -1))}>
           <ChevronLeft />
         </button>
-        <h1 className="text-2xl font-bold tracking-tight">{monthTitle(cursor.year, cursor.month)}</h1>
+        <h1 className="min-w-0 truncate text-center text-2xl font-bold tracking-tight">{monthTitle(cursor.year, cursor.month)}</h1>
         <button type="button" aria-label="Volgende maand" className="grid size-11 place-items-center rounded-full bg-card disabled:opacity-30" disabled={monthIndex(cursor.year, cursor.month) >= monthIndex(max.year, max.month)} onClick={() => setCursor(addMonths(cursor.year, cursor.month, 1))}>
           <ChevronRight />
         </button>
@@ -76,7 +76,7 @@ export function MonthScreen() {
         <Card className="p-4 text-sm text-muted-foreground">Deze maand laden…</Card>
       )}
 
-      <div className="grid grid-cols-3 gap-2 rounded-xl bg-card p-1" role="tablist" aria-label="Soort uitgaven">
+      <div className="grid w-full min-w-0 grid-cols-3 gap-2 rounded-xl bg-card p-1" role="tablist" aria-label="Soort uitgaven">
         {([
           ["variabel", "Variabel"],
           ["vast", "Vast"],
@@ -96,11 +96,11 @@ export function MonthScreen() {
             const over = result.spentCents > result.budgetCents;
             return (
               <li key={result.categoryId} className="px-4 py-3">
-                <div className="flex items-center gap-3">
+                <div className="flex min-w-0 items-center gap-3">
                   <CategoryIcon name={category?.icon ?? "Ellipsis"} color={category?.color ?? "#8E8E93"} size={28} />
                   <div className="min-w-0 flex-1">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <span className="truncate font-medium">{result.name}</span>
+                    <div className="flex min-w-0 items-baseline justify-between gap-2">
+                      <span className="min-w-0 truncate font-medium">{result.name}</span>
                       <span className={`shrink-0 tabular-nums text-sm ${over ? "text-[#FF3B30]" : "text-muted-foreground"}`}>
                         {formatEuro(result.spentCents)}
                       </span>
@@ -108,7 +108,7 @@ export function MonthScreen() {
                     <div className="mt-1 h-1 overflow-hidden rounded-full bg-black/10 dark:bg-white/15">
                       <div className="h-full rounded-full" style={{ width: `${ratio * 100}%`, background: over ? "#FF3B30" : category?.color ?? "#34C759" }} />
                     </div>
-                    <p className="mt-1 text-[12px] text-muted-foreground">{result.kind === "vast" ? "vast maandbedrag, hoeft niet geboekt" : `budget ${formatEuro(result.budgetCents)}${result.potCents > 0 ? ` · ${formatEuro(result.potCents)} naar de pot bij afsluiten` : ""}`}</p>
+                    <p className="mt-1 text-[12px] break-words text-muted-foreground">{result.kind === "vast" ? "vast maandbedrag, hoeft niet geboekt" : `budget ${formatEuro(result.budgetCents)}${result.potCents > 0 ? ` · ${formatEuro(result.potCents)} naar de pot bij afsluiten` : ""}`}</p>
                   </div>
                 </div>
               </li>
@@ -130,7 +130,7 @@ export function MonthScreen() {
                 const category = snapshot.categories.find((item) => item.id === expense.categoryId);
                 return (
                   <li key={expense.id}>
-                    <button type="button" className="flex w-full items-center gap-3 px-4 py-3 text-left" onClick={() => setEditing(expense)}>
+                    <button type="button" className="flex w-full min-w-0 items-center gap-3 px-4 py-3 text-left" onClick={() => setEditing(expense)}>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-medium">{expense.merchant || category?.name}</span>
                         <span className="block truncate text-[13px] text-muted-foreground">
