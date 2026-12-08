@@ -287,35 +287,20 @@ begin
   insert into public.categories (household_id, slug, name, kind, icon, color, sort_order, quick, default_budget_cents)
   select hh, v.slug, v.name, v.kind, v.icon, v.color, v.sort_order, v.quick, v.budget
   from (values
-    ('boodschappen', 'Boodschappen', 'variabel', 'ShoppingCart', '#34C759', 10, true, 60000),
-    ('eten', 'Eten buiten de deur', 'variabel', 'UtensilsCrossed', '#FF9500', 20, true, 18000),
-    ('vervoer', 'Vervoer', 'variabel', 'Car', '#007AFF', 30, true, 20000),
-    ('kleding', 'Kleding', 'variabel', 'Shirt', '#AF52DE', 40, true, 15000),
-    ('verzorging', 'Verzorging en gezondheid', 'variabel', 'HeartPulse', '#FF2D55', 50, true, 16000),
-    ('huishouden', 'Huishouden', 'variabel', 'House', '#5AC8FA', 60, true, 12000),
-    ('cadeaus', 'Cadeaus', 'variabel', 'Gift', '#FF375F', 70, true, 3000),
-    ('kinderen', 'Kinderen', 'variabel', 'Baby', '#64D2FF', 80, true, 2500),
-    ('overig', 'Overig', 'variabel', 'Ellipsis', '#8E8E93', 90, true, 55000),
-    ('vitamientje', 'Vitamientje', 'variabel', 'Pill', '#30B0C7', 100, false, 5000),
-    ('vakantie', 'Vakantie', 'variabel', 'Palmtree', '#5856D6', 110, false, 8000),
-    ('hobby', 'Hobby en vrije tijd', 'variabel', 'Sparkles', '#BF5AF2', 120, false, 2000),
-    ('klussen', 'Klussen', 'variabel', 'Hammer', '#A2845E', 130, false, 3000),
-    ('dier', 'Dier en tuin', 'variabel', 'Flower2', '#34C759', 140, false, 1500),
-    ('contanten', 'Contanten', 'variabel', 'Banknote', '#8E8E93', 150, false, 2000),
-    ('goede-doelen', 'Goede doelen', 'variabel', 'HandHeart', '#FF6482', 160, false, 1000),
-    ('hypotheek', 'Hypotheek', 'vast', 'Landmark', '#007AFF', 200, false, 135609),
-    ('kinderopvang', 'Kinderopvang', 'vast', 'School', '#5AC8FA', 210, false, 107544),
-    ('zorg', 'Zorgverzekering', 'vast', 'Cross', '#FF2D55', 220, false, 32240),
-    ('energie', 'Energie en water', 'vast', 'Zap', '#FF9500', 230, false, 19700),
-    ('verzekeringen', 'Verzekeringen', 'vast', 'Shield', '#5856D6', 240, false, 14317),
-    ('telecom', 'Telecom', 'vast', 'Smartphone', '#007AFF', 250, false, 8531),
-    ('abonnementen', 'Abonnementen', 'vast', 'Repeat', '#AF52DE', 260, false, 6849),
-    ('sport', 'Sport', 'vast', 'Dumbbell', '#FF3B30', 270, false, 10000),
-    ('duo', 'DUO', 'vast', 'GraduationCap', '#5856D6', 280, false, 7362),
-    ('belastingen', 'Belastingen', 'vast', 'Building2', '#8E8E93', 290, false, 16482),
-    ('kerk', 'Kerk', 'vast', 'Church', '#A2845E', 300, false, 2000),
-    ('zakgeld', 'Zakgeld', 'vast', 'Coins', '#FFCC00', 310, false, 2000),
-    ('bankkosten', 'Bankkosten', 'vast', 'Wallet', '#8E8E93', 320, false, 848)
+    ('boodschappen', 'Boodschappen', 'variabel', 'ShoppingCart', '#34C759', 10, true, 0),
+    ('eten', 'Eten buiten de deur', 'variabel', 'UtensilsCrossed', '#FF9500', 20, true, 0),
+    ('vervoer', 'Vervoer', 'variabel', 'Car', '#007AFF', 30, true, 0),
+    ('kleding', 'Kleding', 'variabel', 'Shirt', '#AF52DE', 40, true, 0),
+    ('verzorging', 'Verzorging', 'variabel', 'HeartPulse', '#FF2D55', 50, true, 0),
+    ('huishouden', 'Huishouden', 'variabel', 'House', '#5AC8FA', 60, true, 0),
+    ('cadeaus', 'Cadeaus', 'variabel', 'Gift', '#FF375F', 70, true, 0),
+    ('overig', 'Overig', 'variabel', 'Ellipsis', '#8E8E93', 80, true, 0),
+    ('wonen', 'Huur of hypotheek', 'vast', 'Landmark', '#007AFF', 200, false, 0),
+    ('energie', 'Energie', 'vast', 'Zap', '#FF9500', 210, false, 0),
+    ('zorg', 'Zorgverzekering', 'vast', 'Cross', '#FF2D55', 220, false, 0),
+    ('verzekeringen', 'Verzekeringen', 'vast', 'Shield', '#5856D6', 230, false, 0),
+    ('telecom', 'Telecom', 'vast', 'Smartphone', '#007AFF', 240, false, 0),
+    ('abonnementen', 'Abonnementen', 'vast', 'Repeat', '#AF52DE', 250, false, 0)
   ) as v(slug, name, kind, icon, color, sort_order, quick, budget);
 
   return hh;
@@ -439,6 +424,11 @@ for update to authenticated
 using (household_id = public.current_household_id())
 with check (household_id = public.current_household_id());
 
+drop policy if exists categories_insert on public.categories;
+create policy categories_insert on public.categories
+for insert to authenticated
+with check (household_id = public.current_household_id());
+
 drop policy if exists budgets_all on public.budgets;
 create policy budgets_all on public.budgets
 for all to authenticated
@@ -481,7 +471,7 @@ revoke all on public.household_badges from anon;
 grant select, update on public.households to authenticated;
 grant select, update on public.profiles to authenticated;
 grant select on public.invites to authenticated;
-grant select, update on public.categories to authenticated;
+grant select, insert, update on public.categories to authenticated;
 grant select, insert, update, delete on public.budgets to authenticated;
 grant select, insert, update, delete on public.expenses to authenticated;
 grant select, insert, update, delete on public.month_closes to authenticated;

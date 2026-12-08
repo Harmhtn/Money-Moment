@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHint } from "@/components/app/page-hint";
 import { useHousehold } from "@/components/app/provider";
 import { Card } from "@/components/app/widgets";
 import { BADGES, badgeById } from "@/lib/catalog";
@@ -22,6 +23,9 @@ export function PotScreen() {
         <p className="text-sm text-muted-foreground">MoneyMoment</p>
         <h1 className="text-[34px] leading-tight font-bold tracking-tight">Spaarpot</h1>
       </header>
+      <PageHint id="spaarpot">
+        De spaarpot groeit als jullie een maand afsluiten en er geld overblijft. Te veel uitgeven gaat er niet af. De reeks telt gelukte maanden zonder gat ertussen. Badges komen vanzelf.
+      </PageHint>
       <Card className="p-5">
         <p className="text-[13px] text-muted-foreground">Opzij gezet uit wat overbleef</p>
         <p className="mt-1 text-4xl font-semibold tabular-nums">{formatEuro(pot)}</p>

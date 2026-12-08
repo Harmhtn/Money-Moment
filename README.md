@@ -71,7 +71,8 @@ Dit is alleen een demo op die computer. Voor twee iPhones volg je de stappen hie
 3. Open links **SQL Editor**, dan **New query**.
 4. Open op je computer het bestand `supabase/migrations/20261202120000_init.sql`, selecteer alles, kopieer het, en plak het in die query.
 5. Klik **Run**. Onderaan moet staan dat het gelukt is. Dit bestand mag je later nog een keer draaien; het maakt niets dubbel.
-6. Optioneel, pas nadat je zelf een account in de app hebt: plak `supabase/seed/dev_seed.sql` en klik Run. Dan komen er een paar voorbeelden bij, waaronder Nettorama € 22,40. Doe dit niet als je meteen echt wilt beginnen.
+6. Heb je de SQL al eerder gedraaid, plak dan ook `supabase/migrations/20261208180000_eigen_categorieen.sql` en klik **Run**. Nieuwe huishoudens starten dan op € 0 met een neutrale lijst, en iedereen kan een categorie toevoegen. Jullie bestaande bedragen blijven staan.
+7. Optioneel, pas nadat je zelf een account in de app hebt: plak `supabase/seed/dev_seed.sql` en klik Run. Dan komen er een paar voorbeelden bij, waaronder Nettorama € 22,40. Doe dit niet als je meteen echt wilt beginnen.
 
 ### Inloggen zonder mailtjes heen en weer
 

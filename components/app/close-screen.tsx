@@ -1,6 +1,7 @@
 "use client";
 
 import { Confetti } from "@/components/app/confetti";
+import { PageHint } from "@/components/app/page-hint";
 import { useHousehold } from "@/components/app/provider";
 import { Card, Meter } from "@/components/app/widgets";
 import { Button } from "@/components/ui/button";
@@ -72,6 +73,9 @@ export function CloseScreen() {
           {stored ? (stored.succeeded ? `${monthName(year, month)} is gelukt` : `${monthName(year, month)} is niet gehaald`) : monthTitle(year, month)}
         </h1>
       </header>
+      <PageHint id="afsluiten">
+        Controleer de bedragen. Daarna zet je de maand vast. Wat over is bij de variabele categorieën gaat naar de spaarpot. Te veel uitgeven gaat er niet af.
+      </PageHint>
       {!summary || !variable || !fixed ? (
         <Card className="p-4 text-sm text-muted-foreground">Deze maand laden…</Card>
       ) : (

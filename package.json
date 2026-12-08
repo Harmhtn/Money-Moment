@@ -1,13 +1,13 @@
 {
   "name": "moneymoment",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack -p 43123",
     "build": "next build --turbopack",
     "start": "next start -p 43123",
     "lint": "eslint",
-    "test": "tsx --test lib/gamification.test.ts lib/export.test.ts lib/server/demo-store.test.ts",
+    "test": "tsx --test lib/gamification.test.ts lib/category-rules.test.ts lib/export.test.ts lib/server/demo-store.test.ts",
     "test:layout": "node scripts/layout-check.mjs",
     "test:secrets": "node scripts/no-secrets.mjs"
   },

@@ -128,6 +128,23 @@ export type ExpensePatch = Partial<
   Pick<NewExpense, "categoryId" | "amountCents" | "merchant" | "note" | "spentOn">
 >;
 
+export type NewCategory = {
+  name: string;
+  kind: CategoryKind;
+  amountCents: number;
+  year: number;
+  month: number;
+};
+
+export type CategoryPatch = {
+  categoryId: string;
+  name: string;
+  kind: CategoryKind;
+  archived: boolean;
+  year: number;
+  month: number;
+};
+
 export type BadgeDef = {
   id: string;
   name: string;

@@ -1,4 +1,5 @@
 import {
+  demoAddCategory,
   demoAddExpense,
   demoBookFixed,
   demoCloseMonth,
@@ -6,6 +7,7 @@ import {
   demoDeleteExpense,
   demoExport,
   demoReset,
+  demoSaveCategory,
   demoSetBudget,
   demoState,
   demoUpdateExpense,
@@ -75,6 +77,10 @@ export async function POST(request: Request) {
         return NextResponse.json(await demoDeleteExpense(userId, String(body.expenseId), months));
       case "setBudget":
         return NextResponse.json(await demoSetBudget(userId, body.budget as never, months));
+      case "addCategory":
+        return NextResponse.json(await demoAddCategory(userId, body.category as never, months));
+      case "saveCategory":
+        return NextResponse.json(await demoSaveCategory(userId, body.category as never, months));
       case "bookFixed":
         return NextResponse.json(await demoBookFixed(userId, body.fixed as never, months));
       case "closeMonth":

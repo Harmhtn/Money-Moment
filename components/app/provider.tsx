@@ -4,7 +4,7 @@ import { demoApi, clearDemoUser, demoUserId, setDemoUser } from "@/lib/backend/d
 import { supabaseApi } from "@/lib/backend/supabase";
 import { currentMonth } from "@/lib/dates";
 import { dataMode, type DataMode } from "@/lib/mode";
-import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
+import type { AppSnapshot, CategoryPatch, ExpensePatch, MonthKey, NewCategory, NewExpense } from "@/lib/types";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 
 export type AppStatus = "loading" | "signed-out" | "confirm-email" | "needs-household" | "ready" | "error" | "unconfigured";
@@ -26,6 +26,8 @@ type HouseholdContextValue = {
   updateExpense: (expenseId: string, patch: ExpensePatch) => Promise<void>;
   deleteExpense: (expenseId: string) => Promise<void>;
   setBudget: (input: { categoryId: string; year: number; month: number; amountCents: number; updateDefault: boolean }) => Promise<void>;
+  addCategory: (input: NewCategory) => Promise<void>;
+  saveCategory: (input: CategoryPatch) => Promise<void>;
   bookFixed: (input: { year: number; month: number; categoryId?: string }) => Promise<void>;
   closeMonth: (year: number, month: number) => Promise<void>;
   createInvite: () => Promise<void>;
@@ -247,6 +249,16 @@ export function HouseholdProvider({ children }: { children: React.ReactNode }) {
       setBudget: (input) =>
         mutate(
           (months) => (mode === "demo" ? demoApi.setBudget(input, months) : supabaseApi.setBudget(input, months)),
+          { year: input.year, month: input.month },
+        ),
+      addCategory: (input) =>
+        mutate(
+          (months) => (mode === "demo" ? demoApi.addCategory(input, months) : supabaseApi.addCategory(input, months)),
+          { year: input.year, month: input.month },
+        ),
+      saveCategory: (input) =>
+        mutate(
+          (months) => (mode === "demo" ? demoApi.saveCategory(input, months) : supabaseApi.saveCategory(input, months)),
           { year: input.year, month: input.month },
         ),
       bookFixed: (input) =>

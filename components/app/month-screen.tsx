@@ -1,6 +1,7 @@
 "use client";
 
 import { ExpenseDialog } from "@/components/app/expense-dialog";
+import { PageHint } from "@/components/app/page-hint";
 import { useHousehold } from "@/components/app/provider";
 import { Card, CategoryIcon, Meter } from "@/components/app/widgets";
 import { Button } from "@/components/ui/button";
@@ -61,6 +62,9 @@ export function MonthScreen() {
           <ChevronRight />
         </button>
       </div>
+      <PageHint id="maand">
+        Hier zie je of deze maand binnen het budget blijft. Variabel is wat jullie zelf boeken. Vaste lasten tellen vanzelf mee. Onderaan sluit je de maand af. Wat dan overblijft, gaat naar de spaarpot.
+      </PageHint>
 
       {summary && variable && fixed ? (
         <Card className="grid gap-4 p-4">

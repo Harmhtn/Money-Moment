@@ -1,3 +1,4 @@
+import { assertCategoryKind, assertUniqueName, cleanCategoryName, nextAppearance, nextSlug } from "@/lib/category-rules";
 import { daysInMonth, isoDate, todayISO } from "@/lib/dates";
 import type { ExportSource } from "@/lib/export";
 import { evaluateBadges, mergeBadges, resolveBudget, summarizeMonth } from "@/lib/gamification";
@@ -7,8 +8,10 @@ import type {
   CloseSnapshot,
   EarnedBadge,
   Expense,
+  CategoryPatch,
   ExpensePatch,
   MonthKey,
+  NewCategory,
   NewExpense,
 } from "@/lib/types";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -415,6 +418,61 @@ export const supabaseApi = {
       const updated = await supabase.from("categories").update({ default_budget_cents: input.amountCents }).eq("id", input.categoryId);
       if (updated.error) throw new Error(translate(updated.error.message));
     }
+    const members = await supabase.from("profiles").select("id").eq("household_id", householdId);
+    await recomputeMonth(householdId, input.year, input.month, members.data?.length ?? 1);
+    return ready(months);
+  },
+  async addCategory(input: NewCategory, months: MonthKey[]): Promise<AppSnapshot> {
+    const { householdId } = await requireMember();
+    const supabase = getSupabase();
+    const existing = await supabase.from("categories").select("*").eq("household_id", householdId);
+    if (existing.error) throw new Error(translate(existing.error.message));
+    const mapped = (existing.data ?? []).map((row) => mapCategory(row));
+    const name = cleanCategoryName(input.name);
+    const kind = assertCategoryKind(input.kind);
+    if (!Number.isInteger(input.amountCents) || input.amountCents < 0 || input.amountCents > 10_000_000) {
+      throw new Error("Budget klopt niet");
+    }
+    assertUniqueName(name, mapped);
+    const look = nextAppearance(kind, mapped.map((category) => category.icon));
+    const inserted = await supabase.from("categories").insert({
+      household_id: householdId,
+      slug: nextSlug(name, mapped.map((category) => category.slug)),
+      name,
+      kind,
+      icon: look.icon,
+      color: look.color,
+      sort_order: mapped.reduce((max, category) => Math.max(max, category.sortOrder), 0) + 10,
+      quick: kind === "variabel",
+      default_budget_cents: input.amountCents,
+      archived: false,
+    });
+    if (inserted.error) throw new Error(translate(inserted.error.message));
+    const members = await supabase.from("profiles").select("id").eq("household_id", householdId);
+    await recomputeMonth(householdId, input.year, input.month, members.data?.length ?? 1);
+    return ready(months);
+  },
+  async saveCategory(input: CategoryPatch, months: MonthKey[]): Promise<AppSnapshot> {
+    const { householdId } = await requireMember();
+    const supabase = getSupabase();
+    const existing = await supabase.from("categories").select("*").eq("household_id", householdId);
+    if (existing.error) throw new Error(translate(existing.error.message));
+    const mapped = (existing.data ?? []).map((row) => mapCategory(row));
+    const category = mapped.find((item) => item.id === input.categoryId);
+    if (!category) throw new Error("Categorie niet gevonden");
+    const name = cleanCategoryName(input.name);
+    const kind = assertCategoryKind(input.kind);
+    assertUniqueName(name, mapped, category.id);
+    const updated = await supabase
+      .from("categories")
+      .update({
+        name,
+        kind,
+        archived: input.archived,
+        quick: kind === "variabel" ? true : category.quick,
+      })
+      .eq("id", input.categoryId);
+    if (updated.error) throw new Error(translate(updated.error.message));
     const members = await supabase.from("profiles").select("id").eq("household_id", householdId);
     await recomputeMonth(householdId, input.year, input.month, members.data?.length ?? 1);
     return ready(months);

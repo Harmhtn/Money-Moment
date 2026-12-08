@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHint, resetPageHints } from "@/components/app/page-hint";
 import { useHousehold } from "@/components/app/provider";
 import { Card, FieldLabel } from "@/components/app/widgets";
 import { Button } from "@/components/ui/button";
@@ -56,6 +57,9 @@ export function SettingsScreen() {
         <p className="text-sm text-muted-foreground">MoneyMoment</p>
         <h1 className="text-[34px] leading-tight font-bold tracking-tight">Meer</h1>
       </header>
+      <PageHint id="meer">
+        Hier wijzig je je naam en de naam van het huishouden. Met een code nodig je iemand uit. Die ziet daarna dezelfde boekingen. Exporteren bewaart een bestand op je telefoon.
+      </PageHint>
 
       <Card className="grid gap-3 p-4">
         <h2 className="font-medium">Jullie</h2>
@@ -162,6 +166,23 @@ export function SettingsScreen() {
 
       {notice ? <p className="text-sm text-[#34C759]" role="status">{notice}</p> : null}
       {error ? <p className="text-sm text-[#FF3B30]">{error}</p> : null}
+
+      <Card className="grid gap-3 p-4">
+        <h2 className="font-medium">Uitleg</h2>
+        <p className="text-sm leading-5 text-muted-foreground">
+          De eerste keer legt elke pagina uit wat je daar doet. Die uitleg kun je opnieuw aanzetten.
+        </p>
+        <Button
+          variant="secondary"
+          className="h-11 w-full whitespace-normal"
+          onClick={() => {
+            resetPageHints();
+            setNotice("Uitleg staat weer aan");
+          }}
+        >
+          Laat de uitleg weer zien
+        </Button>
+      </Card>
 
       <Card className="grid gap-3 p-4">
         <h2 className="font-medium">Laatste versie</h2>

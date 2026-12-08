@@ -1,5 +1,5 @@
 import type { ExportSource } from "@/lib/export";
-import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
+import type { AppSnapshot, CategoryPatch, ExpensePatch, MonthKey, NewCategory, NewExpense } from "@/lib/types";
 
 const USER_KEY = "moneymoment.demoUser";
 
@@ -39,6 +39,8 @@ export const demoApi = {
   updateExpense: (expenseId: string, patch: ExpensePatch, months: MonthKey[]) =>
     withUser("updateExpense", months, { expenseId, patch }),
   deleteExpense: (expenseId: string, months: MonthKey[]) => withUser("deleteExpense", months, { expenseId }),
+  addCategory: (category: NewCategory, months: MonthKey[]) => withUser("addCategory", months, { category }),
+  saveCategory: (category: CategoryPatch, months: MonthKey[]) => withUser("saveCategory", months, { category }),
   setBudget: (
     budget: { categoryId: string; year: number; month: number; amountCents: number; updateDefault: boolean },
     months: MonthKey[],

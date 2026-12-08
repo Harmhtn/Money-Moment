@@ -51,6 +51,43 @@ test("demo household lets either partner add, edit and delete", async () => {
   );
 });
 
+test("either partner can add, rename and hide a category", async () => {
+  store.__clearDemoCacheForTests();
+  const months = [{ year: 2026, month: 12 }];
+  await store.demoReset(DEMO_HARM_ID, months);
+  const added = await store.demoAddCategory(
+    DEMO_PARTNER_ID,
+    { name: "Huur", kind: "vast", amountCents: 90000, year: 2026, month: 12 },
+    months,
+  );
+  const huur = added.categories.find((category) => category.name === "Huur");
+  assert.ok(huur);
+  assert.equal(huur.kind, "vast");
+  assert.equal(huur.defaultBudgetCents, 90000);
+  assert.equal(huur.slug, "huur");
+
+  const renamed = await store.demoSaveCategory(
+    DEMO_HARM_ID,
+    { categoryId: huur.id, name: "Huur huis", kind: "variabel", archived: false, year: 2026, month: 12 },
+    months,
+  );
+  const next = renamed.categories.find((category) => category.id === huur.id);
+  assert.equal(next?.name, "Huur huis");
+  assert.equal(next?.kind, "variabel");
+  assert.equal(next?.slug, "huur");
+
+  const hidden = await store.demoSaveCategory(
+    DEMO_PARTNER_ID,
+    { categoryId: huur.id, name: "Huur huis", kind: "variabel", archived: true, year: 2026, month: 12 },
+    months,
+  );
+  assert.equal(hidden.categories.find((category) => category.id === huur.id)?.archived, true);
+  await assert.rejects(
+    () => store.demoAddCategory(DEMO_HARM_ID, { name: "Boodschappen", kind: "variabel", amountCents: 0, year: 2026, month: 12 }, months),
+    /bestaat al/,
+  );
+});
+
 test("closing a month and then changing an expense recomputes the pot", async () => {
   store.__clearDemoCacheForTests();
   const months = [{ year: 2026, month: 6 }];

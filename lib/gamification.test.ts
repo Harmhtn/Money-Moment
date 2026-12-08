@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { BADGES, CATEGORY_TEMPLATES } from "./catalog";
+import { BADGES, CATEGORY_TEMPLATES, STARTER_CATEGORIES } from "./catalog";
 import { addMonths, todayISO } from "./dates";
 import {
   currentStreak,
@@ -242,12 +242,19 @@ test("badges use the longest streak and the pot as it grew", () => {
 });
 
 test("sql migration contains every category, budget and badge", () => {
-  const sql = readFileSync(new URL("../supabase/migrations/20261202120000_init.sql", import.meta.url), "utf8");
-  for (const category of CATEGORY_TEMPLATES) {
-    assert.ok(sql.includes(`'${category.slug}'`), category.slug);
-    assert.ok(sql.includes(String(category.defaultBudgetCents)), `${category.slug} budget`);
+  const init = readFileSync(new URL("../supabase/migrations/20261202120000_init.sql", import.meta.url), "utf8");
+  const follow = readFileSync(new URL("../supabase/migrations/20261208180000_eigen_categorieen.sql", import.meta.url), "utf8");
+  for (const sql of [init, follow]) {
+    for (const category of STARTER_CATEGORIES) {
+      const row = `('${category.slug}', '${category.name}', '${category.kind}', '${category.icon}', '${category.color}', ${category.sortOrder}, ${category.quick}, 0)`;
+      assert.ok(sql.includes(row), category.slug);
+    }
+    assert.equal(sql.includes("135609"), false);
+    assert.equal(sql.includes("Vitamientje"), false);
   }
   for (const badge of BADGES) {
-    assert.ok(sql.includes(`'${badge.id}'`), badge.id);
+    assert.ok(init.includes(`'${badge.id}'`), badge.id);
   }
+  assert.ok(init.includes("grant select, insert, update on public.categories"));
+  assert.ok(follow.includes("grant select, insert, update on public.categories"));
 });

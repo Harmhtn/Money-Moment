@@ -1,10 +1,11 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { assertCategoryKind, assertUniqueName, cleanCategoryName, nextAppearance, nextSlug } from "@/lib/category-rules";
 import { inMonth, todayISO } from "@/lib/dates";
 import type { ExportSource } from "@/lib/export";
 import { evaluateBadges, mergeBadges, resolveBudget, summarizeMonth } from "@/lib/gamification";
 import { buildDemoState, DEMO_HARM_ID, DEMO_PARTNER_ID, type DemoState } from "@/lib/seed";
-import type { AppSnapshot, ExpensePatch, MonthKey, NewExpense } from "@/lib/types";
+import type { AppSnapshot, CategoryPatch, ExpensePatch, MonthKey, NewCategory, NewExpense } from "@/lib/types";
 
 const listeners = new Set<() => void>();
 
@@ -237,6 +238,54 @@ export function demoSetBudget(
       });
     }
     if (input.updateDefault) category.defaultBudgetCents = input.amountCents;
+    recompute(state, input.year, input.month);
+    return view(state, userId, months);
+  });
+}
+
+function assertBudgetAmount(amountCents: number): void {
+  if (!Number.isInteger(amountCents) || amountCents < 0 || amountCents > 10_000_000) {
+    throw new Error("Budget klopt niet");
+  }
+}
+
+export function demoAddCategory(userId: string, input: NewCategory, months: MonthKey[]): Promise<AppSnapshot> {
+  return withState((state) => {
+    assertMember(state, userId);
+    const name = cleanCategoryName(input.name);
+    const kind = assertCategoryKind(input.kind);
+    assertBudgetAmount(input.amountCents);
+    assertUniqueName(name, state.categories);
+    const look = nextAppearance(kind, state.categories.map((category) => category.icon));
+    state.categories.push({
+      id: crypto.randomUUID(),
+      slug: nextSlug(name, state.categories.map((category) => category.slug)),
+      name,
+      kind,
+      icon: look.icon,
+      color: look.color,
+      sortOrder: state.categories.reduce((max, category) => Math.max(max, category.sortOrder), 0) + 10,
+      quick: kind === "variabel",
+      defaultBudgetCents: input.amountCents,
+      archived: false,
+    });
+    recompute(state, input.year, input.month);
+    return view(state, userId, months);
+  });
+}
+
+export function demoSaveCategory(userId: string, input: CategoryPatch, months: MonthKey[]): Promise<AppSnapshot> {
+  return withState((state) => {
+    assertMember(state, userId);
+    const category = state.categories.find((item) => item.id === input.categoryId);
+    if (!category) throw new Error("Categorie niet gevonden");
+    const name = cleanCategoryName(input.name);
+    const kind = assertCategoryKind(input.kind);
+    assertUniqueName(name, state.categories, category.id);
+    category.name = name;
+    category.kind = kind;
+    category.archived = input.archived;
+    if (kind === "variabel") category.quick = true;
     recompute(state, input.year, input.month);
     return view(state, userId, months);
   });

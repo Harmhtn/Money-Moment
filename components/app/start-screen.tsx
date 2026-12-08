@@ -1,6 +1,7 @@
 "use client";
 
 import { ExpenseDialog } from "@/components/app/expense-dialog";
+import { PageHint } from "@/components/app/page-hint";
 import { useHousehold } from "@/components/app/provider";
 import { Card, CategoryIcon, CategoryPicker, FieldLabel, Meter } from "@/components/app/widgets";
 import { Button } from "@/components/ui/button";
@@ -117,6 +118,9 @@ export function StartScreen() {
           <span className="rounded-full bg-card px-3 py-1 tabular-nums text-muted-foreground">Spaarpot {formatEuro(pot)}</span>
         </div>
       </header>
+      <PageHint id="start">
+        Hier boek je een variabele uitgave. Vul het bedrag in, kies een categorie en tik op Bewaar. Winkel en notitie mogen, maar hoeven niet. Geld terug boek je met Teruggave.
+      </PageHint>
 
       {closed ? (
         <p className="rounded-2xl bg-card px-4 py-3 text-sm text-muted-foreground">

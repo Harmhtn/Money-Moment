@@ -38,6 +38,24 @@ export const CATEGORY_TEMPLATES: CategoryTemplate[] = [
   { slug: "bankkosten", name: "Bankkosten", kind: "vast", icon: "Wallet", color: "#8E8E93", sortOrder: 320, quick: false, defaultBudgetCents: 848 },
 ];
 
+/** Neutral start for a new household. Amounts are € 0. Existing households are not rebuilt from this list. */
+export const STARTER_CATEGORIES: CategoryTemplate[] = [
+  { slug: "boodschappen", name: "Boodschappen", kind: "variabel", icon: "ShoppingCart", color: "#34C759", sortOrder: 10, quick: true, defaultBudgetCents: 0 },
+  { slug: "eten", name: "Eten buiten de deur", kind: "variabel", icon: "UtensilsCrossed", color: "#FF9500", sortOrder: 20, quick: true, defaultBudgetCents: 0 },
+  { slug: "vervoer", name: "Vervoer", kind: "variabel", icon: "Car", color: "#007AFF", sortOrder: 30, quick: true, defaultBudgetCents: 0 },
+  { slug: "kleding", name: "Kleding", kind: "variabel", icon: "Shirt", color: "#AF52DE", sortOrder: 40, quick: true, defaultBudgetCents: 0 },
+  { slug: "verzorging", name: "Verzorging", kind: "variabel", icon: "HeartPulse", color: "#FF2D55", sortOrder: 50, quick: true, defaultBudgetCents: 0 },
+  { slug: "huishouden", name: "Huishouden", kind: "variabel", icon: "House", color: "#5AC8FA", sortOrder: 60, quick: true, defaultBudgetCents: 0 },
+  { slug: "cadeaus", name: "Cadeaus", kind: "variabel", icon: "Gift", color: "#FF375F", sortOrder: 70, quick: true, defaultBudgetCents: 0 },
+  { slug: "overig", name: "Overig", kind: "variabel", icon: "Ellipsis", color: "#8E8E93", sortOrder: 80, quick: true, defaultBudgetCents: 0 },
+  { slug: "wonen", name: "Huur of hypotheek", kind: "vast", icon: "Landmark", color: "#007AFF", sortOrder: 200, quick: false, defaultBudgetCents: 0 },
+  { slug: "energie", name: "Energie", kind: "vast", icon: "Zap", color: "#FF9500", sortOrder: 210, quick: false, defaultBudgetCents: 0 },
+  { slug: "zorg", name: "Zorgverzekering", kind: "vast", icon: "Cross", color: "#FF2D55", sortOrder: 220, quick: false, defaultBudgetCents: 0 },
+  { slug: "verzekeringen", name: "Verzekeringen", kind: "vast", icon: "Shield", color: "#5856D6", sortOrder: 230, quick: false, defaultBudgetCents: 0 },
+  { slug: "telecom", name: "Telecom", kind: "vast", icon: "Smartphone", color: "#007AFF", sortOrder: 240, quick: false, defaultBudgetCents: 0 },
+  { slug: "abonnementen", name: "Abonnementen", kind: "vast", icon: "Repeat", color: "#AF52DE", sortOrder: 250, quick: false, defaultBudgetCents: 0 },
+];
+
 export const BADGES: BadgeDef[] = [
   {
     id: "eerste-boeking",
